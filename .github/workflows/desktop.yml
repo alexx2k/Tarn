@@ -4,11 +4,19 @@ on:
     branches: [main, integration/multiplatform, 'feature/desktop-*', 'feature/shared-*']
     paths:
       - 'platforms/desktop/**'
+      - 'app/src/main/assets/avatar_catalog*.json'
+      - 'app/src/main/assets/fonts/inter.ttf'
+      - 'app/src/main/res/drawable-nodpi/tarn_launcher_icon.png'
+      - 'LICENSE'
       - '.github/workflows/desktop.yml'
   pull_request:
     branches: [main]
     paths:
       - 'platforms/desktop/**'
+      - 'app/src/main/assets/avatar_catalog*.json'
+      - 'app/src/main/assets/fonts/inter.ttf'
+      - 'app/src/main/res/drawable-nodpi/tarn_launcher_icon.png'
+      - 'LICENSE'
       - '.github/workflows/desktop.yml'
   workflow_dispatch:
 permissions:
