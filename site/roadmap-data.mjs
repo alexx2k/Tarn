@@ -173,3 +173,6 @@ export default [
     ]
   }
 ];
+
+// Verified GitHub API snapshot used only if fresh and cached statistics are unavailable.
+export const STATS_SNAPSHOT = {"stars":0,"releases":12,"downloads":38,"at":1795929723480};

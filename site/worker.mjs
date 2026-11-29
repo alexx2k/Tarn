@@ -1,4 +1,4 @@
-import ROADMAP from './roadmap-data.mjs';
+import ROADMAP, { STATS_SNAPSHOT } from './roadmap-data.mjs';
 const REPO = 'alexx2k/Tarn';
 const GH = 'https://github.com/' + REPO;
 const RELEASES = GH + '/releases';
@@ -69,7 +69,7 @@ function roadmapPage(url,stats){
   return '<div class="wrap"><section class="download-head roadmap-head"><p class="eyebrow">Open development</p><h1>What’s next for Tarn.</h1><p class="lead">An open look at what we’re building, what’s already available and where we’re heading. Priorities may change as we test and learn.</p><div class="actions"><a class="btn primary" href="'+GH+'/issues/new?title=Feature%20request%3A%20">Suggest a feature ↗</a><a class="btn secondary" href="'+GH+'/issues">Follow development ↗</a></div></section><section aria-label="GitHub project statistics"><div class="roadmap-stats">'+stat('Release asset downloads',stats?.downloads,RELEASES)+stat('GitHub stars',stats?.stars,GH+'/stargazers')+stat('Public releases',stats?.releases,RELEASES)+'</div><p class="small roadmap-footnote">'+(stats?'GitHub release-asset downloads include previews and other attached files, not unique users. Public releases include previews. '+(stats.stale?'Last successful snapshot: ':'Updated: ')+esc(new Date(stats.at).toLocaleString('en-GB',{timeZone:'UTC',dateStyle:'medium',timeStyle:'short'}))+' UTC.':'Live GitHub statistics are temporarily unavailable. No estimated counts are shown.')+'</p></section><section aria-label="Filter roadmap"><h2>Explore the roadmap.</h2><div class="roadmap-filters"><nav class="roadmap-filter" aria-label="Filter by status"><strong>Status</strong>'+statusFilters+'</nav><nav class="roadmap-filter" aria-label="Filter by platform"><strong>Platform</strong>'+platformFilters+'</nav></div><p class="small">'+rows.length+' of '+ROADMAP.length+' items'+(sf||pf?' · <a class="url" href="/roadmap">Clear filters</a>':'')+'</p></section>'+ (cards||'<p class="note roadmap-empty">No items match these filters. Try another platform or status.</p>')+'<section class="card roadmap-cta"><p class="eyebrow">Built in Scotland · Developed in the open</p><h2>Help shape Tarn.</h2><p>Report issues, suggest improvements or contribute to the project on GitHub. This roadmap is directional, not a release schedule. Features may differ by platform and depend on testing, compatibility and available development time.</p><div class="actions"><a class="btn primary" href="'+GH+'/issues/new?title=Feature%20request%3A%20">Suggest a feature ↗</a><a class="btn secondary" href="'+GH+'/pulls">Pull requests ↗</a><a class="btn secondary" href="'+GH+'/blob/main/site/roadmap-data.mjs">Roadmap source ↗</a></div></section></div>';
 }
 async function roadmapStats(ctx){
-  const cache=caches.default, fresh=new Request('https://tarn.alexbalsillie.com/_cache/roadmap-stats-v1'), stale=new Request('https://tarn.alexbalsillie.com/_cache/roadmap-stats-last-good-v1');
+  const cache=caches.default, fresh=new Request('https://tarn.alexbalsillie.com/_cache/roadmap-stats-v2'), stale=new Request('https://tarn.alexbalsillie.com/_cache/roadmap-stats-last-good-v1');
   const valid=x=>x&&['downloads','stars','releases','at'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0);
   try{const h=await cache.match(fresh);if(h){const x=await h.json();if(valid(x))return x;}}catch{}
   try{
@@ -89,5 +89,11 @@ async function roadmapStats(ctx){
     }
     const value={stars,releases,downloads,at:Date.now()};if(!valid(value))throw Error('Invalid statistics');
     ctx.waitUntil(Promise.all([cache.put(fresh,Response.json(value,{headers:{'Cache-Control':'public, max-age=900'}})),cache.put(stale,Response.json(value,{headers:{'Cache-Control':'public, max-age=86400'}}))]).catch(()=>{}));return value;
-  }catch{try{const h=await cache.match(stale);if(h){const value=await h.json();if(valid(value))return {...value,stale:true};}}catch{}return null;}
+  }catch{
+    let last=STATS_SNAPSHOT;
+    try{const h=await cache.match(stale);if(h){const value=await h.json();if(valid(value)&&value.at>last.at)last=value;}}catch{}
+    try{const response=await fetch('https://alexx2k.github.io/Tarn/roadmap-stats.json',{signal:AbortSignal.timeout(2500)});if(response.ok){const value=await response.json();if(valid(value)&&value.at>last.at)last=value;}}catch{}
+    const value={...last,stale:true};
+    ctx.waitUntil(cache.put(fresh,Response.json(value,{headers:{'Cache-Control':'public, max-age=300'}})).catch(()=>{}));return value;
+  }
 }
