@@ -13,6 +13,11 @@ android {
     namespace = "dev.tarn"
     compileSdk = 36
 
+    sourceSets.getByName("main") {
+        assets.srcDir(rootProject.file("../../shared/assets"))
+        res.srcDir(rootProject.file("../../shared/res"))
+    }
+
     defaultConfig {
         applicationId = "dev.tarn"
         minSdk = 23
@@ -26,7 +31,7 @@ android {
 
     // Release key lives outside the repo; keystore.properties (git-ignored) points at it. Without that file
     // (a fresh clone) release builds require the release key unless -PdebugKey is explicitly supplied.
-    val keys = rootProject.file("keystore.properties").takeIf { it.exists() }
+    val keys = listOf(rootProject.file("keystore.properties"), rootProject.file("../../keystore.properties")).firstOrNull { it.exists() }
         ?.let { f -> Properties().apply { f.inputStream().use { load(it) } } }
     signingConfigs {
         getByName("debug") {
@@ -69,7 +74,7 @@ abstract class ChangelogAsset : DefaultTask() {
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction fun copy() {
-        changelog.get().asFile.copyTo(outputDir.get().file("CHANGELOG.md").asFile, overwrite = true)
+        changelog.get().asFile.copyTo(outputDir.get().file("../../CHANGELOG.md").asFile, overwrite = true)
     }
 }
 

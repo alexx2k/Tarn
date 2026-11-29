@@ -1,21 +1,21 @@
 name: Tarn Desktop Windows development
 on:
   push:
-    branches: [main, integration/multiplatform, 'feature/desktop-*', 'feature/shared-*']
+    branches: [main, integration/multiplatform, 'feature/desktop-*', 'feature/shared-*', 'chore/platform-layout']
     paths:
       - 'platforms/desktop/**'
-      - 'app/src/main/assets/avatar_catalog*.json'
-      - 'app/src/main/assets/fonts/inter.ttf'
-      - 'app/src/main/res/drawable-nodpi/tarn_launcher_icon.png'
+      - 'shared/assets/avatar_catalog*.json'
+      - 'shared/assets/fonts/inter.ttf'
+      - 'shared/res/drawable-nodpi/tarn_launcher_icon.png'
       - 'LICENSE'
       - '.github/workflows/desktop.yml'
   pull_request:
     branches: [main]
     paths:
       - 'platforms/desktop/**'
-      - 'app/src/main/assets/avatar_catalog*.json'
-      - 'app/src/main/assets/fonts/inter.ttf'
-      - 'app/src/main/res/drawable-nodpi/tarn_launcher_icon.png'
+      - 'shared/assets/avatar_catalog*.json'
+      - 'shared/assets/fonts/inter.ttf'
+      - 'shared/res/drawable-nodpi/tarn_launcher_icon.png'
       - 'LICENSE'
       - '.github/workflows/desktop.yml'
   workflow_dispatch:
