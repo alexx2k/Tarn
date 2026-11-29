@@ -38,9 +38,6 @@ nav .search-nav.selected:focus{background:var(--silver);color:var(--midnight)}
 .search-feedback p{margin:.3em 0 0;font-size:.9em}
 .search-page .search-keys{max-width:100%;margin:.4em 0 1em}
 .search-page .search-keys button{min-width:2.7em;padding:.65em .5em}
-.desktop-search-bar{margin:0 0 20px;padding:10px 14px 5px;background:var(--midnight);border:1px solid var(--track);border-radius:10px}
-.desktop-search-bar .search-form{margin:0}
-.desktop-search-bar .search-field{max-width:760px}
 .search-shortcut{white-space:nowrap;color:var(--muted);font-size:.8em;margin:0 0 .45em .4em;padding:.35em .5em;border:1px solid var(--track);border-radius:4px}
 
 @media(max-width:720px){.search-shortcut{display:none}.search-field{flex-basis:100%}.search.search-page{padding:1em}}
@@ -95,7 +92,6 @@ nav .search-nav.selected:focus{background:var(--silver);color:var(--midnight)}
 .desktop-tv-nav button:hover:not(.selected){background:var(--deep);border-color:var(--slate)}
 .desktop-tv-nav button:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
 .desktop-tv-nav .search-nav{background:var(--deep);border-color:var(--track)}
-.desktop-shell .desktop-search-bar{max-width:860px;margin:0 auto 20px;padding:6px 8px 2px;background:transparent;border:0}
 .desktop-shell .search-field{border-radius:999px;border-width:1px;background:var(--midnight)}.desktop-shell .search-submit,.desktop-shell .search-clear{border-radius:999px}
 .desktop-shell .desktop-cinema-hero{position:relative;isolation:isolate;height:clamp(300px,49vh,560px);min-height:300px;background:var(--black);border-radius:14px;margin-bottom:6px}
 .desktop-shell .desktop-cinema-hero>.art{position:absolute;inset:0;width:100%;height:100%}.desktop-cinema-hero .art img{object-position:center 42%}
@@ -140,3 +136,10 @@ nav .search-nav.selected:focus{background:var(--silver);color:var(--midnight)}
 .settings-modal-backdrop{position:fixed;inset:0;z-index:30;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px}.settings-confirm{width:min(440px,100%);background:var(--midnight);border:1px solid var(--slate);border-radius:14px;padding:24px;box-shadow:0 14px 45px #000b}.settings-confirm h2{margin:0 0 12px;font-size:22px}.settings-confirm p{color:var(--secondary)}.settings-confirm .controls{justify-content:flex-end;gap:8px;margin-top:20px}.settings-confirm .controls button{margin:0}
 @media(max-width:920px){.settings-layout{grid-template-columns:190px minmax(0,1fr);gap:14px}.desktop-settings .settings-block{padding:15px}.setting-row{grid-template-columns:minmax(0,1fr);gap:8px}.setting-control{justify-content:flex-start}.desktop-settings .setting-control select{max-width:100%;min-width:160px}.desktop-settings .setting-toggle{padding-left:0}.compact-preferences .setting-row .controls{justify-content:flex-start}}
 @media(max-width:600px){.settings-layout{grid-template-columns:1fr}.desktop-settings .settings-nav{position:static;max-height:none;flex-direction:row;overflow-x:auto;flex-wrap:nowrap}.desktop-settings .settings-nav button{width:auto;flex:none}.settings-nav .settings-chevron{display:none}.desktop-settings .settings-content-heading{padding-top:4px}}
+
+/* Search input lives only in the dedicated Search page. Keep the desktop controls aligned. */
+.desktop-shell .search-page .search-form{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.desktop-shell .search-page .search-field{flex:1 1 220px;max-width:none;min-width:0;margin:0;background:var(--black)}
+.desktop-shell .search-page .search-submit,.desktop-shell .search-page .search-clear{flex:none;margin:0;white-space:nowrap}
+.desktop-shell .search-page .search-shortcut{flex:none;margin:0}
+@media(max-width:720px){.desktop-shell .search-page .search-field{flex-basis:100%}}

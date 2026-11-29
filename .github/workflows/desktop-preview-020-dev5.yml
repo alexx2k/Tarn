@@ -1,0 +1,45 @@
+name: Publish desktop search cleanup preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/desktop-preview-020-dev5.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: desktop-preview-020-dev5
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: platforms/desktop
+    env:
+      GH_REPO: alexx2k/Tarn
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist:win
+      - name: Archive exact desktop source
+        shell: bash
+        working-directory: .
+        run: bash scripts/source-archive.sh desktop source-archives HEAD
+      - name: Publish audited desktop preview
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($version -ne '0.2.0-dev.5') { throw 'Unexpected version for this release workflow' }
+          $asset = "release/Tarn-Desktop-$version-win-x64.exe"
+          if (!(Test-Path $asset)) { throw 'Expected installer missing' }
+          $hash = (Get-FileHash $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  Tarn-Desktop-$version-win-x64.exe" | Set-Content -Encoding ascii release/SHA256SUMS.txt
+          gh release create "desktop-v$version" $asset release/SHA256SUMS.txt ../../source-archives/Tarn-desktop-source.zip --target "$env:GITHUB_SHA" --prerelease --latest=false --title "Tarn Desktop v$version — Windows preview" --notes "Cleaner home and browsing pages: search input is now exclusive to the dedicated Search page. Existing Ctrl+K shortcut, search results and playback remain unchanged. Unsigned Windows x64 preview."
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
