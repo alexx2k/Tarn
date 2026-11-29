@@ -107,8 +107,8 @@ On Android 7 or newer, sources marked **P2P** play torrents from your add-ons. T
 ## Install
 
 1. On your phone or computer, sign in to [Stremio](https://web.stremio.com) and install your add-ons.
-1. Download the current production APK from the [downloads page](https://github.com/alexx2k/Tarn/releases/latest).
-1. Install it on your TV. Use the Downloader app with the APK URL, a USB drive with a file manager, or `adb install Tarn-2.0.0.apk`.
+1. On your TV, open the Downloader app, enter **3739638** and select Go. Install the downloaded APK when prompted (allow installation from Downloader if required).
+1. Alternatively, use the [direct APK download](https://tarn.alexbalsillie.com/apk) or choose an APK from the [downloads page](https://tarn.alexbalsillie.com/downloads) and install it via USB or `adb install <filename>.apk`.
 1. Open **Tarn**, name your profile and sign in to Stremio with the code on screen. Your add-ons, library and Continue Watching come with it.
 
 After that, Tarn offers new versions itself: press Install when it asks, or use Settings › About › Updates. Android may ask you to allow Tarn to install apps the first time.
