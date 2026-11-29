@@ -1,0 +1,36 @@
+name: Platform source archives
+on:
+  pull_request:
+  push:
+    branches: [main, chore/platform-layout]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [android, webos, desktop]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/source-archive.sh ${{ matrix.platform }}
+      - name: Check extracted archive
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          unzip -t "source-archives/Tarn-$PLATFORM-source.zip"
+          unzip -q "source-archives/Tarn-$PLATFORM-source.zip" -d /tmp/tarn-source
+          cd "/tmp/tarn-source/Tarn-$PLATFORM"
+          test -f LICENSE
+          test -f CHANGELOG.md
+          test -f shared/assets/fonts/inter.ttf
+          test -f shared/res/drawable-nodpi/tarn_launcher_icon.png
+          test -d "platforms/$PLATFORM"
+          test "$(find platforms -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tarn-${{ matrix.platform }}-source
+          path: source-archives/Tarn-${{ matrix.platform }}-source.zip
+          if-no-files-found: error

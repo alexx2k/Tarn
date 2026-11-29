@@ -1,0 +1,47 @@
+name: Attach platform source to existing release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (must point to a compatible monorepo commit)
+        required: true
+        type: string
+      platform:
+        description: Platform matching the release
+        required: true
+        type: choice
+        options: [android, webos, desktop]
+permissions:
+  contents: write
+concurrency:
+  group: source-release-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify tag and existing published release, then archive exact tagged source
+        env:
+          TAG: ${{ inputs.tag }}
+          PLATFORM: ${{ inputs.platform }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$PLATFORM" in
+            android) [[ "$TAG" =~ ^(android-)?v?[0-9]+\.[0-9]+\.[0-9]+$ ]]; version="${TAG#android-}"; version="${version#v}"; asset="Tarn-$version.apk";;
+            webos) [[ "$TAG" =~ ^webos-v[0-9]+\.[0-9]+\.[0-9]+$ ]]; version="${TAG#webos-v}"; asset="dev.tarn.webos.dev_${version}_all.ipk";;
+            desktop) [[ "$TAG" =~ ^desktop-v[0-9]+\.[0-9]+\.[0-9]+(-dev\.[0-9]+)?$ ]]; version="${TAG#desktop-v}"; asset="Tarn-Desktop-$version-win-x64.exe";;
+            *) exit 2;;
+          esac
+          git rev-parse --verify "refs/tags/$TAG^{commit}"
+          gh release view "$TAG" --json isDraft,isPrerelease,assets > /tmp/tarn-release.json
+          jq -e --arg asset "$asset" '.isDraft == false and any(.assets[]; .name == $asset)' /tmp/tarn-release.json
+          if [[ "$version" == *-dev.* ]]; then jq -e '.isPrerelease == true' /tmp/tarn-release.json; else jq -e '.isPrerelease == false' /tmp/tarn-release.json; fi
+          git cat-file -e "refs/tags/$TAG:platforms/$PLATFORM"
+          git cat-file -e "refs/tags/$TAG:shared/assets"
+          bash scripts/source-archive.sh "$PLATFORM" source-archives "refs/tags/$TAG"
+          gh release upload "$TAG" "source-archives/Tarn-$PLATFORM-source.zip"

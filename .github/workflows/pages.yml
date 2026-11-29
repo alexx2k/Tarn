@@ -10,9 +10,9 @@ on:
       - 'docs/tracks.jpg'
       - 'docs/picker.jpg'
       - 'design/tarn/**'
-      - 'app/src/main/res/drawable-nodpi/tarn_launcher_banner.png'
-      - 'app/src/main/assets/fonts/inter.ttf'
-      - 'app/src/main/assets/fonts/instrument_serif.ttf'
+      - 'shared/res/drawable-nodpi/tarn_launcher_banner.png'
+      - 'shared/assets/fonts/inter.ttf'
+      - 'shared/assets/fonts/instrument_serif.ttf'
   workflow_dispatch:
 
 permissions:

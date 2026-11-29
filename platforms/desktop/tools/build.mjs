@@ -6,16 +6,16 @@ import { PNG } from 'pngjs';
 import {windowsIcon,windowsIco} from './windowsIcon.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
-const android = path.resolve(root, '../../app/src/main');
+const shared = path.resolve(root, '../../shared');
 const dist = path.join(root, 'dist');
 await rm(dist, {recursive:true, force:true});
 await cp('public', dist, {recursive:true});
 await mkdir(path.join(dist,'assets'), {recursive:true});
-await cp(path.join(android,'assets/fonts/inter.ttf'), path.join(dist,'assets/inter.ttf'));
-// Keep the source font notice with the package; Android's font tree is the source of truth.
+await cp(path.join(shared,'assets/fonts/inter.ttf'), path.join(dist,'assets/inter.ttf'));
+// Keep the source font notice with the package; The shared font tree is the source of truth.
 await cp('notices/Inter-OFL.txt', path.join(dist,'assets/Inter-OFL.txt'));
 await cp('../../LICENSE', path.join(dist,'LICENSE'));
-const icon = PNG.sync.read(await readFile(path.join(android,'res/drawable-nodpi/tarn_launcher_icon.png')));
+const icon = PNG.sync.read(await readFile(path.join(shared,'res/drawable-nodpi/tarn_launcher_icon.png')));
 for (const [size,name] of [[80,'icon.png'],[130,'largeIcon.png']]) {
   const out = new PNG({width:size,height:size});
   for(let y=0;y<size;y++) for(let x=0;x<size;x++){
