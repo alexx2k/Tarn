@@ -3,16 +3,16 @@ export default [
   {
     "status": "up-next",
     "title": "Thumbnail scrubbing",
-    "description": "Preview scenes as you seek, with a fast timestamp fallback on unsupported streams.",
+    "description": "Show a preview image as you move along the timeline. Show the time instead if a thumbnail cannot be loaded.",
     "platforms": [
       "android"
     ],
-    "note": "Android TV first; limited seek previews already exist in the Windows preview and webOS development client."
+    "note": "Android TV first. Windows and webOS already have limited seek previews."
   },
   {
     "status": "in-development",
     "title": "LG webOS",
-    "description": "Native LG television client, with physical-device playback and compatibility testing before a stable release.",
+    "description": "The LG TV app is being tested. It needs real-TV playback testing before a stable release.",
     "platforms": [
       "webos"
     ],
@@ -21,7 +21,7 @@ export default [
   {
     "status": "awaiting-approval",
     "title": "Windows code signing",
-    "description": "Sign Windows installers through SignPath if the application is approved. Current previews are unsigned.",
+    "description": "SignPath application pending. Windows previews are currently unsigned.",
     "platforms": [
       "windows"
     ],
@@ -29,8 +29,8 @@ export default [
   },
   {
     "status": "planned",
-    "title": "Smart subtitle repair",
-    "description": "Improve handling of misencoded subtitles and keep subtitle controls reliable.",
+    "title": "Subtitle encoding fixes",
+    "description": "Fix garbled characters in subtitles, such as accents appearing as the wrong symbols.",
     "platforms": [
       "android",
       "windows",
@@ -40,7 +40,7 @@ export default [
   {
     "status": "planned",
     "title": "Next episode prebuffering",
-    "description": "Investigate preparing media ahead of the next episode without disrupting current playback.",
+    "description": "Start loading the next episode before the current one ends, where the stream allows it.",
     "platforms": [
       "android",
       "windows",
@@ -49,8 +49,8 @@ export default [
   },
   {
     "status": "planned",
-    "title": "Smarter episode transitions",
-    "description": "Extend existing intro skipping with better recap and credits handling when reliable timings are available.",
+    "title": "Intro, recap and credits skipping",
+    "description": "Improve skipping of recaps and credits using available timings.",
     "platforms": [
       "android",
       "windows",
@@ -60,7 +60,7 @@ export default [
   {
     "status": "planned",
     "title": "Tarn Cloud",
-    "description": "A future Tarn account with cross-device profiles, viewing history and preferences. Not currently operational.",
+    "description": "Sync profiles, watch history and settings between devices using a Tarn account. Not available yet.",
     "platforms": [
       "all"
     ]
@@ -68,7 +68,7 @@ export default [
   {
     "status": "planned",
     "title": "Roku",
-    "description": "Investigate a native Roku client and platform-specific playback constraints.",
+    "description": "Build a separate app for Roku TVs and streaming sticks, subject to playback support.",
     "platforms": [
       "roku"
     ]
@@ -76,7 +76,7 @@ export default [
   {
     "status": "exploring",
     "title": "Android mobile",
-    "description": "A touch-first experience for phones and tablets.",
+    "description": "An Android app designed for touchscreens.",
     "platforms": [
       "mobile"
     ]
@@ -84,7 +84,7 @@ export default [
   {
     "status": "exploring",
     "title": "Tarn Connect",
-    "description": "Use another device to control playback or move a viewing session between screens.",
+    "description": "Use your phone as a remote or move playback to another device.",
     "platforms": [
       "all"
     ]
@@ -92,7 +92,7 @@ export default [
   {
     "status": "exploring",
     "title": "Personalised home screens",
-    "description": "More control over catalogue rows, featured content and profile-specific layouts.",
+    "description": "Choose which catalogue rows appear on Home and change their order per profile.",
     "platforms": [
       "all"
     ]
@@ -100,7 +100,7 @@ export default [
   {
     "status": "preview",
     "title": "Windows desktop",
-    "description": "A dedicated Windows client with mouse and keyboard controls, currently available as an experimental preview.",
+    "description": "A Windows app with mouse and keyboard controls. Available as a preview.",
     "platforms": [
       "windows"
     ],
@@ -109,7 +109,7 @@ export default [
   {
     "status": "preview",
     "title": "Automatic update notifications",
-    "description": "Background update checks with manual checks in Settings on Windows.",
+    "description": "Check for updates automatically or manually in Settings.",
     "platforms": [
       "windows"
     ],
@@ -118,7 +118,7 @@ export default [
   {
     "status": "preview",
     "title": "Desktop seek previews",
-    "description": "Storyboard previews and optional frame generation on compatible seekable sources.",
+    "description": "Show images while seeking on streams that provide thumbnails or support frame extraction.",
     "platforms": [
       "windows"
     ],
@@ -127,7 +127,7 @@ export default [
   {
     "status": "released",
     "title": "Independent profiles",
-    "description": "Separate local viewing histories, profile settings and optional PINs.",
+    "description": "Up to five profiles with their own watch history and settings. Optional PIN protection.",
     "platforms": [
       "android"
     ]
@@ -135,15 +135,15 @@ export default [
   {
     "status": "released",
     "title": "Preferred server memory",
-    "description": "Remember your preferred stream provider for each series, with fallback if it is unavailable.",
+    "description": "Remember the stream provider you choose for a series. Try another if it fails.",
     "platforms": [
       "android"
     ]
   },
   {
     "status": "released",
-    "title": "Seamless next-episode autoplay",
-    "description": "A five-second countdown advances to the next episode when appropriate.",
+    "title": "Next-episode autoplay",
+    "description": "Start the next episode after a five-second countdown.",
     "platforms": [
       "android"
     ]
@@ -151,7 +151,7 @@ export default [
   {
     "status": "released",
     "title": "Custom profile avatars",
-    "description": "Choose a gallery avatar, initials or upload your own image.",
+    "description": "Use a built-in avatar, initials or a picture from your phone.",
     "platforms": [
       "android"
     ]
@@ -159,7 +159,7 @@ export default [
   {
     "status": "released",
     "title": "Are you still watching?",
-    "description": "An inactivity check during unattended autoplay, with a session-only opt-out.",
+    "description": "Ask if you are still watching after three unattended automatic episode starts. Dismiss for the rest of the session.",
     "platforms": [
       "android"
     ]
@@ -167,7 +167,7 @@ export default [
   {
     "status": "released",
     "title": "Skip intro",
-    "description": "Skip introductions when validated timings are available.",
+    "description": "Skip the intro when timing data is available.",
     "platforms": [
       "android"
     ]

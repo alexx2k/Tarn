@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e0c0a">
-  <meta name="description" content="Tarn brings your Stremio films and shows to Android TV, Google TV, and Fire TV. Pick something, press Play, settle in.">
-  <meta property="og:title" content="Tarn — make room for movie night">
-  <meta property="og:description" content="Your Stremio library, at home on the big screen.">
+  <meta name="description" content="An open-source Stremio client for Android TV, Google TV, Fire TV and Windows.">
+  <meta property="og:title" content="Tarn | Stremio for TV and Windows">
+  <meta property="og:description" content="Use your existing Stremio account and add-ons.">
   <meta property="og:image" content="assets/tarn-card.png">
-  <title>Tarn — make room for movie night</title>
+  <title>Tarn | Stremio for TV and Windows</title>
   <link rel="icon" type="image/svg+xml" href="assets/tarn-mark.svg">
   <link rel="preload" href="assets/living-room.webp" as="image">
   <link rel="stylesheet" href="styles.css">
@@ -19,7 +19,7 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#top" aria-label="Tarn home"><img src="assets/tarn-mark.svg" alt="" width="22" height="22"><span>Tarn</span></a>
-      <nav aria-label="Main navigation"><a href="#tonight">Tonight</a><a href="#profiles">Profiles</a><a href="#devices">Devices</a><a href="#install">Install</a><a href="https://tarn.alexbalsillie.com/roadmap">Roadmap</a></nav>
+      <nav aria-label="Main navigation"><a href="#tonight">Playback</a><a href="#profiles">Profiles</a><a href="#devices">Devices</a><a href="#install">Install</a><a href="https://tarn.alexbalsillie.com/roadmap">Roadmap</a></nav>
       <a class="pill glass" href="https://tarn.alexbalsillie.com/downloads">Download <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -43,21 +43,21 @@
       </div>
 
       <div class="hero-card glass">
-        <p class="eyebrow"><span class="dot"></span>House lights down</p>
-        <h1 id="hero-title">Make room for <em>movie night.</em></h1>
-        <p>Your Stremio films and shows, at home on the big screen. Pick something, press Play, settle in.</p>
+        <p class="eyebrow"><span class="dot"></span>Free and open source</p>
+        <h1 id="hero-title">Stremio on <em>your TV</em></h1>
+        <p>Tarn uses your existing Stremio account and add-ons. It chooses a compatible stream for your TV.</p>
         <a class="button" href="https://tarn.alexbalsillie.com/downloads">Get Tarn for TV <span aria-hidden="true">↗</span></a>
         <p class="fine">Free · Android TV, Google TV, Fire TV</p>
       </div>
 
-      <a class="scroll-cue" href="#tonight">Tonight's programme <span aria-hidden="true">↓</span></a>
+      <a class="scroll-cue" href="#tonight">Features <span aria-hidden="true">↓</span></a>
     </section>
 
     <!-- 2 · Tonight -->
     <section class="tonight" id="tonight" aria-labelledby="tonight-title">
       <div class="shell">
-        <p class="eyebrow">Tonight</p>
-        <h2 id="tonight-title">From the sofa<br>to the film, quickly.</h2>
+        <p class="eyebrow">Playback</p>
+        <h2 id="tonight-title">Playback</h2>
       </div>
 
       <div class="shell tonight-grid">
@@ -75,7 +75,7 @@
         <ol class="steps">
           <li data-screen="0">
             <span class="num">01</span>
-            <h3>Find something good</h3>
+            <h3>Home screen</h3>
             <p>Home shows one film at a time, full screen, with what you were watching right underneath.</p>
             <div class="tv tv--inline"><div class="screen"><img src="assets/home.webp" alt="Tarn home screen with a featured film and a Continue row" width="1920" height="1080" loading="lazy"></div></div>
           </li>
@@ -87,39 +87,39 @@
           </li>
           <li data-screen="2">
             <span class="num">03</span>
-            <h3>Choose, if you want to</h3>
+            <h3>Choose a source</h3>
             <p>Hold OK to see every source, with the best match on top and its quality and size beside it.</p>
             <div class="tv tv--inline"><div class="screen"><img src="assets/sources.jpg" alt="Tarn sources list with a best match" width="1600" height="900" loading="lazy"></div></div>
           </li>
           <li data-screen="3">
             <span class="num">04</span>
-            <h3>Your sound, your subtitles</h3>
-            <p>Change audio or subtitles mid-film without losing your place. Then the controls step back.</p>
+            <h3>Audio and subtitles</h3>
+            <p>Change audio or subtitles mid-film without losing your place.</p>
             <div class="tv tv--inline"><div class="screen"><img src="assets/tracks.jpg" alt="Tarn audio and subtitles panel over a film" width="1600" height="900" loading="lazy"></div></div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 3 · A seat for everyone -->
+    <!-- 3 · Profiles -->
     <section class="profiles" id="profiles" aria-labelledby="profiles-title">
       <div class="shell profiles-grid">
         <div class="tv"><div class="screen"><img src="assets/profiles.jpg" alt="Tarn profile picker asking who's here tonight" width="1600" height="900" loading="lazy"></div></div>
         <div class="profiles-copy">
-          <p class="eyebrow">A seat for everyone</p>
-          <h2 id="profiles-title">Who's here<br>tonight?</h2>
-          <p>Each person gets a profile with their own Stremio account, watch history, and recommendations. Add a PIN when a profile needs one.</p>
+          <p class="eyebrow">Profiles</p>
+          <h2 id="profiles-title">Your profiles</h2>
+          <p>Each person can have a profile with separate watch history. Link a Stremio account or share an existing one. Add a PIN if needed.</p>
           <p class="fine rule">Up to five profiles. Library and progress stay in sync with Stremio.</p>
         </div>
       </div>
     </section>
 
-    <!-- 4 · Every room -->
+    <!-- 4 · Devices -->
     <section class="devices" id="devices" aria-labelledby="devices-title">
       <div class="shell">
-        <p class="eyebrow">Every room</p>
-        <h2 id="devices-title">Starting with<br>the big screen.</h2>
-        <p class="lead">Tarn is made for the TV first. Other screens in the house may follow.</p>
+        <p class="eyebrow">Devices</p>
+        <h2 id="devices-title">Supported devices</h2>
+        <p class="lead">Android TV is stable. Windows is available as a preview; the LG version is in development.</p>
       </div>
       <ul class="shell shelf">
         <li class="device device--tv is-ready">
@@ -132,17 +132,17 @@
         </li>
         <li class="device device--laptop">
           <div class="shape"></div>
-          <h3>Computer</h3><p>Mac</p><span class="status">Not yet</span>
+          <h3>Computer</h3><p>Windows</p><span class="status">Preview</span>
         </li>
       </ul>
     </section>
 
-    <!-- 5 · Bring it home -->
+    <!-- 5 · Installation -->
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="shell install-grid">
         <div>
-          <p class="eyebrow">Bring it home</p>
-          <h2 id="install-title">Three steps<br>to the sofa.</h2>
+          <p class="eyebrow">Installation</p>
+          <h2 id="install-title">Install Tarn</h2>
           <a class="button" href="https://tarn.alexbalsillie.com/downloads">Get the latest APK <span aria-hidden="true">↗</span></a>
         </div>
         <ol class="install-steps">
@@ -161,7 +161,7 @@
   <!-- 6 · Lights up -->
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div><a class="brand" href="#top"><img src="assets/tarn-mark.svg" alt="" width="22" height="22"><span>Tarn</span></a><p>Settle in. Stay a while.</p></div>
+      <div><a class="brand" href="#top"><img src="assets/tarn-mark.svg" alt="" width="22" height="22"><span>Tarn</span></a><p>Open source · Scotland</p></div>
       <nav aria-label="Footer navigation"><a href="https://github.com/alexx2k/Tarn">Source code</a><a href="https://tarn.alexbalsillie.com/downloads">Latest release</a><a href="https://tarn.alexbalsillie.com/roadmap">Roadmap</a></nav>
       <p>Free software · GPL-3.0<br>Tarn is a fork of Alder and is not affiliated with Stremio. Screenshots show earlier development builds.</p>
     </div>
