@@ -25,7 +25,7 @@ export function avatarCrop(width,height){
 export function versionParts(value){if(typeof value!=='string'||!/^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(value))return null;return value.split('.').map(Number);}
 export function compareVersions(a,b){const x=versionParts(a),y=versionParts(b);if(!x||!y)return null;for(let i=0;i<3;i++)if(x[i]!==y[i])return Math.sign(x[i]-y[i]);return 0;}
 export const RELEASES_URL='https://github.com/alexx2k/Tarn/releases';
-export const RELEASES_API='https://api.github.com/repos/alexx2k/Tarn/releases?per_page=30';
+export const RELEASES_API='https://api.github.com/repos/alexx2k/Tarn/releases?per_page=100';
 export const APP_ID='dev.tarn.webos.dev';
 export const APP_VERSION='0.6.0';
 export function availableUpdate(raw,current=APP_VERSION,appId=APP_ID){
