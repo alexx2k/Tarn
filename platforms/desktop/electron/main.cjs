@@ -1,6 +1,6 @@
 const {app,BrowserWindow,Menu,protocol,net,session,shell,dialog,ipcMain,screen}=require('electron');
 const path=require('node:path');
-const {createUpdater}=require('./update.cjs');
+const {createUpdater,createUpdateChecker}=require('./update.cjs');
 const {readWindowState,trackWindowState}=require('./windowState.cjs');
 const {pathToFileURL}=require('node:url');
 const {ORIGIN,assetPath,externalAllowed,isAppPage}=require('./policy.cjs');
@@ -35,12 +35,22 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
   });
   const installUpdate=createUpdater({app,dialog,window:win,emit:data=>{if(win&&!win.isDestroyed())win.webContents.send('tarn:update:progress',data);}});
   ipcMain.handle('tarn:update:install',(event,version)=>validSender(event)&&typeof version==='string'?installUpdate(version):{ok:false,message:'Invalid update request.'});
+  const checkUpdate=createUpdateChecker(()=>app.getVersion());
+  ipcMain.handle('tarn:update:check',event=>{if(!validSender(event))throw Error('Invalid update check request.');return checkUpdate();});
+  const menuCheck=async()=>{try{
+   const result=await checkUpdate();if(!win||win.isDestroyed())return;
+   if(!result.release){await dialog.showMessageBox(win,{type:'info',title:'Tarn updates',message:'Tarn Desktop is up to date.',detail:'Installed version: '+result.installedVersion,buttons:['OK']});return;}
+   const release=result.release;
+   const choice=await dialog.showMessageBox(win,{type:'info',title:'Tarn update available',message:'Tarn Desktop '+release.version+' is available.',detail:'Installed version: '+result.installedVersion,buttons:['Download & install','Release notes','Later'],defaultId:2,cancelId:2,noLink:true});
+   if(choice.response===0){const installed=await installUpdate(release.version);if(!installed.ok&&win&&!win.isDestroyed()&&installed.message!=='Installation cancelled.')await dialog.showMessageBox(win,{type:'warning',message:installed.message,buttons:['OK']});}
+   if(choice.response===1)await shell.openExternal(release.page);
+  }catch(e){if(win&&!win.isDestroyed())await dialog.showMessageBox(win,{type:'warning',title:'Tarn updates',message:'Could not check for updates.',detail:e instanceof Error?e.message:'Please try again.',buttons:['OK']});}};
   trackWindowState(win,app.getPath('userData'));
   const notifyFullscreen=()=>{if(win&&!win.isDestroyed())win.webContents.send('tarn:fullscreen:changed',win.isFullScreen());};
   win.on('enter-full-screen',notifyFullscreen);win.on('leave-full-screen',notifyFullscreen);
   const fullscreen=()=>{if(win&&!win.isDestroyed())win.setFullScreen(!win.isFullScreen());};
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-   {label:'Tarn',submenu:[{label:'GitHub releases',click:()=>void shell.openExternal('https://github.com/alexx2k/Tarn/releases').catch(()=>{})},{role:'quit'}]},
+   {label:'Tarn',submenu:[{label:'Check for updates…',click:()=>void menuCheck()},{label:'GitHub releases',click:()=>void shell.openExternal('https://github.com/alexx2k/Tarn/releases').catch(()=>{})},{role:'quit'}]},
    {label:'Edit',submenu:[{role:'undo'},{role:'redo'},{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]},
    {label:'View',submenu:[{label:'Fullscreen',accelerator:'F11',click:fullscreen},{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'}]}
   ]));

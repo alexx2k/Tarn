@@ -1,3 +1,7 @@
+## Desktop 0.2.0-dev.3
+
+Native main-process update checking against the official GitHub releases, using the installed Electron version. Checks on startup, hourly, on return to the app when due, and when Settings opens; manual check in the header, About and native Tarn menu. Update selection requires the correct desktop release and installer/checksum assets; errors and last successful check are visible. Existing user-confirmed installer remains. TV-inspired centered pill navigation (Search, Home, Discover, Movies, Shows, My Tarn), profile/update indicator, cinema hero with Continue Watching as first media rail, consistent Tarn palette, rounded actions, and refined poster art. Desktop keyboard search and existing player stay intact.
+
 ## Desktop 0.2.0-dev.2
 
 Dedicated larger multi-resolution Windows icon. Manual source switching no longer silently falls back; source errors reopen selection, and Try next source skips visited options. English-first (or the chosen audio language) source metadata ranking overrides saved provider/resume preference; multilingual and unknown remain available and explicit choices are respected. Source language labels are hints, not decoded-track guarantees. Windows playback and taskbar size require runtime verification.
