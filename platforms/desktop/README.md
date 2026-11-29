@@ -1,3 +1,7 @@
+## Desktop 0.2.0-dev.5
+
+Removed the redundant browse-page search form. The Search dock button and Ctrl+K open the dedicated Search page and focus its single search field. Submit, clear, on-screen keyboard, results, and back navigation are unchanged.
+
 ## Desktop 0.2.0-dev.4
 
 Settings now has dedicated account, appearance, playback, source quality, audio, subtitle, add-on, About/update and diagnostic sections. Native selectors, switches and grouped rows retain existing profile preference keys, and device playback speed and thumbnail generation can be configured from Playback. The permanent header check button and native menu check are removed; automatic update notifications remain, with a per-session Later dismissal and manual checks/installation in About & updates. No playback engine or installer security changes. The consolidated repository is the source of truth.
