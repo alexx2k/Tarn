@@ -7,7 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageInstaller
 import android.os.Build
 import android.widget.Toast
-import org.json.JSONObject
+import org.json.JSONArray
 import java.net.URL
 
 /**
@@ -15,24 +15,18 @@ import java.net.URL
  * on an older version, and Android's package installer puts it in place (same signing key, so data stays).
  */
 object Updates {
-    private const val LATEST = "https://api.github.com/repos/alexx2k/Tarn/releases/latest"
+    private const val RELEASES = "https://api.github.com/repos/alexx2k/Tarn/releases?per_page=100"
     private const val CHECK_INTERVAL = 4 * 3600_000L // 4 hours instead of once a day
 
     class Release(val version: String, val apk: String)
 
     fun mine(c: Context): String = c.packageManager.getPackageInfo(c.packageName, 0).versionName.orEmpty()
 
-    /** The newest release, or null if the check failed or it has no .apk. Blocks: run it off the main thread. */
+    /** The newest stable Android release; null on failed check. Blocks: run it off the main thread. */
     fun latest(c: Context): Release? = runCatching {
         if (c.packageName.endsWith(".dev")) return null
-        val json = JSONObject(Http.get(LATEST, timeoutMs = 10_000))
-        // No release published yet: GitHub answers "Not Found", so nothing is newer than this version.
-        val release = if (json.optString("message") == "Not Found") Release(mine(c), "") else {
-            val assets = json.getJSONArray("assets")
-            val apk = (0 until assets.length()).map { assets.getJSONObject(it) }
-                .firstOrNull { isTarnReleaseAsset(it.optString("name")) }?.optString("browser_download_url") ?: return null
-            Release(json.getString("tag_name").removePrefix("v"), apk)
-        }
+        val releases = JSONArray(Http.get(RELEASES, timeoutMs = 10_000))
+        val release = newestAndroidRelease(releases) ?: Release(mine(c), "")
         release.also {
             val editor = prefs(c).edit().putLong("checked", System.currentTimeMillis())
             if (newerVersion(it.version, mine(c))) {
@@ -142,6 +136,30 @@ object Updates {
     }
 
     private fun prefs(c: Context) = c.getSharedPreferences("updates", Context.MODE_PRIVATE)
+}
+
+/** Select Android by matching stable version, tag, production APK name and official download URL. */
+internal fun newestAndroidRelease(rows: JSONArray): Updates.Release? {
+    val versionPattern = Regex("""\d{1,6}(?:\.\d{1,6}){1,2}""")
+    var best: Updates.Release? = null
+    for (i in 0 until rows.length()) {
+        val row = rows.optJSONObject(i) ?: continue
+        if (!row.has("draft") || row.optBoolean("draft", true) ||
+            !row.has("prerelease") || row.optBoolean("prerelease", true)) continue
+        val tag = row.optString("tag_name")
+        val version = tag.removePrefix("android-").removePrefix("v")
+        if (!versionPattern.matches(version)) continue
+        val assets = row.optJSONArray("assets") ?: continue
+        val matching = (0 until assets.length()).mapNotNull { assets.optJSONObject(it) }
+            .filter { it.optString("name") == "Tarn-$version.apk" }
+        if (matching.size != 1) continue
+        val asset = matching.single()
+        val url = "https://github.com/alexx2k/Tarn/releases/download/$tag/Tarn-$version.apk"
+        if (asset.optString("state") != "uploaded" || asset.optLong("size", 0) <= 0 ||
+            asset.optString("browser_download_url") != url) continue
+        if (best == null || newerVersion(version, best.version)) best = Updates.Release(version, url)
+    }
+    return best
 }
 
 internal fun isTarnReleaseAsset(name: String): Boolean = Regex("""Tarn-\d+(?:\.\d+)+\.apk""").matches(name)
