@@ -74,12 +74,12 @@ abstract class ChangelogAsset : DefaultTask() {
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction fun copy() {
-        changelog.get().asFile.copyTo(outputDir.get().file("../../CHANGELOG.md").asFile, overwrite = true)
+        changelog.get().asFile.copyTo(outputDir.get().file("CHANGELOG.md").asFile, overwrite = true)
     }
 }
 
 val changelogAsset = tasks.register<ChangelogAsset>("changelogAsset") {
-    changelog.set(rootProject.layout.projectDirectory.file("CHANGELOG.md"))
+    changelog.set(rootProject.layout.projectDirectory.file("../../CHANGELOG.md"))
 }
 
 androidComponents {
