@@ -1,3 +1,4 @@
+import {language} from './playerPrefs.mjs';
 export function clampVolume(value){return Number.isFinite(value)?Math.max(0,Math.min(1,value)):1;}
 export function seekAt(x,left,width,duration){
  if(![x,left,width,duration].every(Number.isFinite)||width<=0||duration<=0)return null;
@@ -11,7 +12,7 @@ export function trackLanguage(lang,label){
  const v=String(lang||'').toLowerCase().split('-')[0],l=String(label||'').toLowerCase();
  if(['en','eng'].includes(v)||(!v||v==='und')&&/\b(?:english|eng)\b/.test(l))return 'en';
  if(['es','spa'].includes(v)||(!v||v==='und')&&/\b(?:spanish|español|castellano)\b/.test(l))return 'es';
- return v==='und'?'':v;
+ return language(v)||'';
 }
 export function chooseTrack(list,index){
  if(!list||!Number.isInteger(index)||index<0||index>=list.length)return false;

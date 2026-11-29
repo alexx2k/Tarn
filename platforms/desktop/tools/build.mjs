@@ -3,6 +3,7 @@ import { cp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { PNG } from 'pngjs';
+import {windowsIcon,windowsIco} from './windowsIcon.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
 const android = path.resolve(root, '../../app/src/main');
@@ -15,7 +16,7 @@ await cp(path.join(android,'assets/fonts/inter.ttf'), path.join(dist,'assets/int
 await cp('notices/Inter-OFL.txt', path.join(dist,'assets/Inter-OFL.txt'));
 await cp('../../LICENSE', path.join(dist,'LICENSE'));
 const icon = PNG.sync.read(await readFile(path.join(android,'res/drawable-nodpi/tarn_launcher_icon.png')));
-for (const [size,name] of [[80,'icon.png'],[130,'largeIcon.png'],[256,'desktopIcon.png']]) {
+for (const [size,name] of [[80,'icon.png'],[130,'largeIcon.png']]) {
   const out = new PNG({width:size,height:size});
   for(let y=0;y<size;y++) for(let x=0;x<size;x++){
     const i=(Math.min(icon.height-1,Math.floor((y+.5)*icon.height/size))*icon.width+Math.min(icon.width-1,Math.floor((x+.5)*icon.width/size)))*4;
@@ -23,6 +24,8 @@ for (const [size,name] of [[80,'icon.png'],[130,'largeIcon.png'],[256,'desktopIc
   }
   await writeFile(path.join(dist,'assets',name),PNG.sync.write(out));
 }
+await writeFile(path.join(dist,'assets','desktopIcon.png'),windowsIcon(256));
+await writeFile(path.join(dist,'assets','desktopIcon.ico'),windowsIco());
 const options={entryPoints:['src/main.tsx'],bundle:true,format:'iife',target:'chrome140',platform:'browser',outfile:'dist/app.js',define:{'process.env.NODE_ENV':'"production"'},minify:false,sourcemap:false,external:['*.ttf'],loader:{'.css':'css'},logLevel:'info'};
 if(process.argv.includes('--serve')){
  const ctx=await context(options);

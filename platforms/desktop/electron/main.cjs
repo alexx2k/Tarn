@@ -20,7 +20,7 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
   session.defaultSession.setPermissionRequestHandler((_wc,_permission,callback)=>callback(false));
   session.defaultSession.setPermissionCheckHandler(()=>false);
   const saved=readWindowState(app.getPath('userData'),screen.getAllDisplays());
-  win=new BrowserWindow({title:'Tarn Desktop',width:1440,height:900,minWidth:720,minHeight:500,...(saved?.bounds||{}),show:false,backgroundColor:'#0b1624',icon:path.join(root,'assets','desktopIcon.png'),webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,spellcheck:false,enableBlinkFeatures:'AudioVideoTracks',preload:path.join(__dirname,'preload.cjs')}});
+  win=new BrowserWindow({title:'Tarn Desktop',width:1440,height:900,minWidth:720,minHeight:500,...(saved?.bounds||{}),show:false,backgroundColor:'#0b1624',icon:path.join(root,'assets',process.platform==='win32'?'desktopIcon.ico':'desktopIcon.png'),webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,allowRunningInsecureContent:false,webviewTag:false,spellcheck:false,enableBlinkFeatures:'AudioVideoTracks',preload:path.join(__dirname,'preload.cjs')}});
   const wc=win.webContents;
   wc.setWindowOpenHandler(({url})=>{if(externalAllowed(url))void shell.openExternal(url).catch(()=>{});return {action:'deny'};});
   wc.on('will-navigate',(event,url)=>{if(!isAppPage(url))event.preventDefault();});

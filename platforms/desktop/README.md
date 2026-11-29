@@ -1,3 +1,7 @@
+## Desktop 0.2.0-dev.2
+
+Dedicated larger multi-resolution Windows icon. Manual source switching no longer silently falls back; source errors reopen selection, and Try next source skips visited options. English-first (or the chosen audio language) source metadata ranking overrides saved provider/resume preference; multilingual and unknown remain available and explicit choices are respected. Source language labels are hints, not decoded-track guarantees. Windows playback and taskbar size require runtime verification.
+
 ## Desktop 0.2.0-dev.1
 
 - Integrated, user-initiated Windows update download. Main process independently validates the desktop release/version and official installer/checksum, restricts redirects, enforces size bounds, verifies SHA-256 and asks before launching the unsigned standard installer and closing Tarn. No silent installation. Manual release link remains available. Older builds need one manual upgrade.

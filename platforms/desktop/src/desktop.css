@@ -84,3 +84,5 @@ nav .search-nav.selected:focus{background:var(--silver);color:var(--midnight)}
 .desktop-player-options label{display:flex;align-items:center;gap:10px;margin:10px 0}.desktop-player-options input[type=checkbox]{accent-color:var(--lake)}
 .desktop-player .desktop-toolbar{gap:4px}.desktop-player .desktop-icon-button{min-width:38px}.desktop-player .desktop-seek-thumb{opacity:0;transition:opacity .1s}.desktop-player .desktop-seek:hover .desktop-seek-thumb,.desktop-player .desktop-seek:focus .desktop-seek-thumb{opacity:1}
 @media(max-width:900px){.desktop-player .desktop-toolbar{justify-content:space-between}.desktop-player .desktop-left,.desktop-player .desktop-right{gap:2px}.desktop-player .desktop-icon-button{min-width:32px}.desktop-player .desktop-speed{padding:5px 1px}}
+
+.desktop-player .source-notice{padding:12px;border:1px solid var(--slate);border-radius:6px;background:var(--deep);color:var(--silver)}.desktop-player .player-list button[aria-pressed=true]{border:2px solid var(--lake)}
