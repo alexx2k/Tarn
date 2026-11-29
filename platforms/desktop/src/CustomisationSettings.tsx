@@ -3,26 +3,35 @@ import QRCode from 'qrcode';
 import {UpdateAction} from './UpdateAction.tsx';
 import {HomePrefs,changeTab,visibleTabs,homeDefaults,APP_ID,RELEASES_URL} from './customisation.mjs';
 import type {useReleaseUpdates} from './useReleaseUpdates.ts';
-const btn=(id:string,label:string,click:()=>void,disabled=false,active=false)=><button type="button" data-focus id={id} disabled={disabled} aria-pressed={active} className={active?'filter-active':''} onClick={click}>{label}</button>;
+import {SettingSelect,SettingToggle,SettingButton} from './SettingsControls.tsx';
+import {tabLabel,resetAppearance} from './settingsModel.mjs';
+const btn=(id:string,label:string,click:()=>void,disabled=false)=><button type="button" data-focus id={id} disabled={disabled} onClick={click}>{label}</button>;
 export function HomePreferences({value,onChange}:{value:HomePrefs;onChange:(next:HomePrefs)=>void}){
  const patch=(p:Partial<HomePrefs>)=>onChange({...value,...p});
  return <section className="home-preferences">
- <h3>Startup tab</h3><div className="filter-strip">{visibleTabs(value).map((t,i)=><React.Fragment key={t}>{btn('home-start-'+i,t,()=>patch({start:t}),false,value.start===t)}</React.Fragment>)}</div>
- <h3>Home featured artwork</h3><div className="controls">{btn('home-featured',value.featured?'Featured artwork: On':'Featured artwork: Off',()=>patch({featured:!value.featured}),false,value.featured)}</div>
- <h3>Spoiler protection</h3><p className="muted">Blur unwatched episode thumbnails in series details. Text and poster artwork remain unchanged.</p><div className="controls">{btn('home-blur',value.blurThumbnails?'Blur episode thumbnails: On':'Blur episode thumbnails: Off',()=>patch({blurThumbnails:!value.blurThumbnails}),false,value.blurThumbnails)}</div>
- <h3>Navigation tabs</h3><p className="muted">Home is always visible. Hiding a tab does not disable its add-ons or remove saved titles.</p>
- {value.order.map((t,i)=><div className="home-tab-row" key={t}><strong>{t} · {value.hidden.includes(t)?'Hidden':'Visible'}</strong><div className="controls">{btn('home-tab-toggle-'+i,value.hidden.includes(t)?'Show':'Hide',()=>onChange(changeTab(value,t,'toggle')))}{btn('home-tab-up-'+i,'Move up',()=>onChange(changeTab(value,t,'move',-1)),i===0)}{btn('home-tab-down-'+i,'Move down',()=>onChange(changeTab(value,t,'move',1)),i===value.order.length-1)}</div></div>)}
- <p className="muted">Continue Watching remains the first Home content row. Catalogue ordering is under My add-ons.</p>
- <h3>Release notifications</h3><div className="controls">{btn('home-updates',value.updates?'Automatic update checks: On':'Automatic update checks: Off',()=>patch({updates:!value.updates}),false,value.updates)}{btn('home-reset','Reset Home preferences',()=>onChange(homeDefaults))}</div>
+ <div className="settings-block"><h3>Home screen</h3>
+ <SettingSelect id="home-start" title="Startup tab" description="Choose which page opens after selecting a profile." options={visibleTabs(value).map(t=>[t,tabLabel(t)] as [string,string])} value={value.start} onChange={start=>patch({start})}/>
+ <SettingToggle id="home-featured" title="Featured artwork" description="Show the cinematic featured title on Home." value={value.featured} onChange={featured=>patch({featured})}/>
+ <SettingToggle id="home-blur" title="Spoiler protection" description="Blur thumbnails for unwatched episodes." value={value.blurThumbnails} onChange={blurThumbnails=>patch({blurThumbnails})}/>
+ </div>
+ <div className="settings-block"><h3>Navigation tabs</h3><p className="settings-hint muted">Home and Search are always available. Reorder or hide the other tabs without removing their catalogues.</p>
+ {value.order.map((t,i)=><div className="settings-tab-row" key={t}><div><strong>{tabLabel(t)}</strong><span>{value.hidden.includes(t)?'Hidden':'Visible'}</span></div><div className="settings-tab-actions"><button type="button" id={'home-tab-toggle-'+i} data-focus aria-label={(value.hidden.includes(t)?'Show ':'Hide ')+tabLabel(t)} onClick={()=>onChange(changeTab(value,t,'toggle'))}>{value.hidden.includes(t)?'Show':'Hide'}</button><button type="button" id={'home-tab-up-'+i} data-focus disabled={i===0} aria-label={'Move '+tabLabel(t)+' up'} onClick={()=>onChange(changeTab(value,t,'move',-1))}>↑</button><button type="button" id={'home-tab-down-'+i} data-focus disabled={i===value.order.length-1} aria-label={'Move '+tabLabel(t)+' down'} onClick={()=>onChange(changeTab(value,t,'move',1))}>↓</button></div></div>)}
+ </div><div className="settings-block"><SettingButton id="home-reset" title="Reset appearance" description="Restore the default Home and navigation layout. Update preferences are not changed." label="Restore defaults" onClick={()=>onChange(resetAppearance(homeDefaults,value))}/></div>
  </section>;
 }
-export function UpdatePanel({model}:{model:ReturnType<typeof useReleaseUpdates>}){
+export function UpdatePanel({model,enabled,onEnabledChange}:{model:ReturnType<typeof useReleaseUpdates>;enabled:boolean;onEnabledChange:(enabled:boolean)=>void}){
  const [qrOpen,setQrOpen]=useState(false),[qr,setQr]=useState('');
  const link=model.release?.page||RELEASES_URL;
  useEffect(()=>{if(!qrOpen)return;let active=true;setQr('');QRCode.toDataURL(link,{width:280,margin:3,errorCorrectionLevel:'M'}).then(data=>{if(active)setQr(data);}).catch(()=>{});return()=>{active=false;};},[qrOpen,link]);
- return <section className="desktop-about"><div className="desktop-about-head"><div><p className="eyebrow">INSTALLED VERSION</p><h3>Tarn Desktop {model.installedVersion}</h3><p className="muted">{APP_ID} · Windows x64 · {model.installedVersion.includes('-dev.')?'Preview channel':'Stable channel'}</p></div>{btn('update-check',model.busy?'Checking…':'Check for updates',()=>void model.check(),model.busy)}</div><p role="status" aria-live="polite">{model.status}</p><p className="muted">{model.checkedAt?'Last successful check: '+new Date(model.checkedAt).toLocaleString():'No successful update check yet.'}</p>
- {model.release&&<p>A newer Windows installer is available: {model.release.version}. Install directly or view the GitHub release.</p>}
- <UpdateAction model={model}/><a href={link} target="_blank" rel="noreferrer">Open GitHub releases</a><div className="controls">{btn('update-qr',qrOpen?'Hide release QR':'View releases on phone',()=>setQrOpen(!qrOpen))}</div>
+ return <section className="desktop-about">
+ <div className="settings-block version-block"><div className="version-brand"><img src="assets/lockup.svg" alt="Tarn"/><span>{model.installedVersion.includes('-dev.')?'Preview':'Stable'}</span></div><h3>Version {model.installedVersion}</h3><p className="muted">{APP_ID} · Windows x64</p></div>
+ <div className="settings-block"><h3>Software updates</h3>
+ <SettingToggle id="home-updates" title="Automatic update notifications" description="Check on startup and periodically while Tarn is open. Only notify when a newer compatible release is available." value={enabled} onChange={onEnabledChange}/>
+ <SettingButton id="update-check" title="Check for updates" description={model.checkedAt?'Last successful check: '+new Date(model.checkedAt).toLocaleString():'No successful update check yet.'} label={model.busy?'Checking…':'Check now'} onClick={()=>void model.check()} disabled={model.busy}/>
+ <p className={'update-check-status'+(model.release?' has-update':'')} role="status" aria-live="polite">{model.status}</p>
+ {model.release&&<div className="settings-update-available"><strong>Version {model.release.version} is available</strong><p>Install the official Windows package when you are ready.</p><UpdateAction model={model}/></div>}
+ <p className="settings-hint muted">Preview installations receive newer previews and stable desktop releases. Stable installations ignore previews. Installation requires confirmation.</p></div>
+ <div className="settings-block"><h3>Release information</h3><div className="settings-links"><a href={link} target="_blank" rel="noreferrer">GitHub releases ↗</a>{btn('update-qr',qrOpen?'Hide release QR':'View releases on phone',()=>setQrOpen(!qrOpen))}</div>
  {qrOpen&&<div className="update-qr">{qr&&<img src={qr} alt="GitHub release page QR code"/>}<p>{link}</p></div>}
- <p className="muted">Desktop preview builds check newer Windows previews and stable desktop releases. Stable builds ignore previews. Android APKs and LG IPKs are ignored. Installation requires confirmation and opens the standard installer. No silent updates.</p></section>;
+ </div></section>;
 }
