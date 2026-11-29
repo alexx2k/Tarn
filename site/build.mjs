@@ -15,17 +15,17 @@ const files = [
   ['site/styles.css', 'styles.css'],
   ['site/tokens.css', 'tokens.css'],
   ['design/tarn/symbol.svg', 'assets/tarn-mark.svg'],
-  ['app/src/main/res/drawable-nodpi/tarn_launcher_banner.png', 'assets/tarn-card.png'],
+  ['shared/res/drawable-nodpi/tarn_launcher_banner.png', 'assets/tarn-card.png'],
   ['site/media/living-room.webp', 'assets/living-room.webp'],
   ['site/media/home.webp', 'assets/home.webp'],
   ['site/media/title.webp', 'assets/title.webp'],
   ['docs/sources.jpg', 'assets/sources.jpg'],
   ['docs/tracks.jpg', 'assets/tracks.jpg'],
   ['docs/picker.jpg', 'assets/profiles.jpg'],
-  ['app/src/main/assets/fonts/inter.ttf', 'assets/inter.ttf'],
-  ['app/src/main/assets/fonts/instrument_serif.ttf', 'assets/instrument-serif.ttf'],
-  ['app/src/main/assets/fonts/INTER_LICENSE.txt', 'assets/INTER_LICENSE.txt'],
-  ['app/src/main/assets/fonts/INSTRUMENT_SERIF_LICENSE.txt', 'assets/INSTRUMENT_SERIF_LICENSE.txt'],
+  ['shared/assets/fonts/inter.ttf', 'assets/inter.ttf'],
+  ['shared/assets/fonts/instrument_serif.ttf', 'assets/instrument-serif.ttf'],
+  ['shared/assets/fonts/INTER_LICENSE.txt', 'assets/INTER_LICENSE.txt'],
+  ['shared/assets/fonts/INSTRUMENT_SERIF_LICENSE.txt', 'assets/INSTRUMENT_SERIF_LICENSE.txt'],
 ];
 
 for (const [source, target] of files) {

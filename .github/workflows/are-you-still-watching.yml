@@ -34,4 +34,6 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
       - name: Run unit tests and build development APK
-        run: bash ./gradlew -PdebugKey --no-configuration-cache testDebugUnitTest assembleDebug
+        run: |
+          if [ -d platforms/android ]; then cd platforms/android; fi
+          bash ./gradlew -PdebugKey --no-configuration-cache testDebugUnitTest assembleDebug

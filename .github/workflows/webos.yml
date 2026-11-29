@@ -1,21 +1,21 @@
 name: Tarn webOS development
 on:
   push:
-    branches: [main, webos, integration/multiplatform, 'feature/webos-*', 'feature/shared-*']
+    branches: [main, webos, integration/multiplatform, 'feature/webos-*', 'feature/shared-*', 'chore/platform-layout']
     paths:
       - 'platforms/webos/**'
-      - 'app/src/main/assets/avatar_catalog*.json'
-      - 'app/src/main/assets/fonts/inter.ttf'
-      - 'app/src/main/res/drawable-nodpi/tarn_launcher_icon.png'
+      - 'shared/assets/avatar_catalog*.json'
+      - 'shared/assets/fonts/inter.ttf'
+      - 'shared/res/drawable-nodpi/tarn_launcher_icon.png'
       - 'LICENSE'
       - '.github/workflows/webos.yml'
   pull_request:
     branches: [main]
     paths:
       - 'platforms/webos/**'
-      - 'app/src/main/assets/avatar_catalog*.json'
-      - 'app/src/main/assets/fonts/inter.ttf'
-      - 'app/src/main/res/drawable-nodpi/tarn_launcher_icon.png'
+      - 'shared/assets/avatar_catalog*.json'
+      - 'shared/assets/fonts/inter.ttf'
+      - 'shared/res/drawable-nodpi/tarn_launcher_icon.png'
       - 'LICENSE'
       - '.github/workflows/webos.yml'
   workflow_dispatch:

@@ -1,8 +1,8 @@
-import netflix from '../../../app/src/main/assets/avatar_catalog.json';
-import disney from '../../../app/src/main/assets/avatar_catalog_disney.json';
-import hbo from '../../../app/src/main/assets/avatar_catalog_hbo.json';
-import prime from '../../../app/src/main/assets/avatar_catalog_prime.json';
-import crunchyroll from '../../../app/src/main/assets/avatar_catalog_crunchyroll.json';
+import netflix from '../../../shared/assets/avatar_catalog.json';
+import disney from '../../../shared/assets/avatar_catalog_disney.json';
+import hbo from '../../../shared/assets/avatar_catalog_hbo.json';
+import prime from '../../../shared/assets/avatar_catalog_prime.json';
+import crunchyroll from '../../../shared/assets/avatar_catalog_crunchyroll.json';
 import {validAvatar} from './profiles.mjs';
 export type AvatarIcon={service:string;group:string;name:string;url:string};
 const read=(pack:{icons:unknown[]},fallback:string)=>pack.icons.reduce<AvatarIcon[]>((out,value)=>{

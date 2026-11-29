@@ -8,7 +8,6 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$branch = "feature/tarn-redesign"
 
 function Check-Exit([string]$Step) {
     if ($LASTEXITCODE -ne 0) { throw "$Step failed (exit code $LASTEXITCODE)." }
@@ -18,16 +17,15 @@ $root = (& git rev-parse --show-toplevel).Trim()
 Check-Exit "Find repository"
 Set-Location $root
 
-& git fetch origin $branch
-Check-Exit "Fetch development branch"
-if ((& git branch --show-current).Trim() -ne $branch) { throw "Run this from the feature/tarn-redesign worktree." }
-& git pull --ff-only origin $branch
-Check-Exit "Pull development branch"
+# Build the current checkout without switching branches or pulling changes.
+$android = Join-Path $root "platforms\android"
+if (!(Test-Path $android)) { throw "Use the current monorepo checkout." }
+Set-Location $android
 
 & .\gradlew.bat -PdebugKey --no-configuration-cache testDebugUnitTest packageTarnDebug
 Check-Exit "Build and unit tests"
 
-$apk = Join-Path $root "app\build\outputs\tarn\Tarn-dev.apk"
+$apk = Join-Path $android "app\build\outputs\tarn\Tarn-dev.apk"
 if (-not (Test-Path $apk)) { throw "Debug APK was not produced: $apk" }
 
 $adb = (Get-Command adb -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source)

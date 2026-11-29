@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://alexx2k.github.io/Tarn/"><img alt="Website" src="https://img.shields.io/badge/Website-blue"></a>
-  <a href="https://github.com/alexx2k/Tarn/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/alexx2k/Tarn?label=release"></a>
+  <a href="https://tarn.alexbalsillie.com/downloads"><img alt="Latest release" src="https://img.shields.io/github/v/release/alexx2k/Tarn?label=release"></a>
   <a href="https://github.com/alexx2k/Tarn/releases"><img alt="Total GitHub release downloads" src="https://img.shields.io/github/downloads/alexx2k/Tarn/total?label=Downloads"></a>
   <img alt="Android TV 8.0+" src="https://img.shields.io/badge/Android%20TV-8.0%2B-3ddc84">
   <a href="LICENSE"><img alt="GPL-3.0 License" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
@@ -25,7 +25,7 @@ Tarn is a multiplatform project in one repository. Android remains the productio
 
 | Client | Source | Build | Status |
 | --- | --- | --- | --- |
-| Android TV / Google TV / Fire TV | [app/](app/) (root Gradle project) | APK | Stable |
+| Android TV / Google TV / Fire TV | [platforms/android/](platforms/android/) | APK | Stable |
 | LG webOS | [platforms/webos/](platforms/webos/) | IPK | Development / physical TV testing required |
 | Windows desktop | [platforms/desktop/](platforms/desktop/) | EXE | Development / Windows testing required |
 
@@ -107,8 +107,8 @@ On Android 7 or newer, sources marked **P2P** play torrents from your add-ons. T
 ## Install
 
 1. On your phone or computer, sign in to [Stremio](https://web.stremio.com) and install your add-ons.
-1. Download `Tarn-2.0.0.apk` from the [latest release](https://github.com/alexx2k/Tarn/releases/latest).
-1. Install it on your TV. Use the Downloader app with the APK URL, a USB drive with a file manager, or `adb install Tarn-2.0.0.apk`.
+1. On your TV, open the Downloader app, enter **3739638** and select Go. Install the downloaded APK when prompted (allow installation from Downloader if required).
+1. Alternatively, use the [direct APK download](https://tarn.alexbalsillie.com/apk) or choose an APK from the [downloads page](https://tarn.alexbalsillie.com/downloads) and install it via USB or `adb install <filename>.apk`.
 1. Open **Tarn**, name your profile and sign in to Stremio with the code on screen. Your add-ons, library and Continue Watching come with it.
 
 After that, Tarn offers new versions itself: press Install when it asks, or use Settings › About › Updates. Android may ask you to allow Tarn to install apps the first time.
@@ -121,11 +121,13 @@ Tarn has no analytics, no ads and no account of its own. Local crash logs stay o
 
 ```sh
 git clone https://github.com/alexx2k/Tarn.git
-cd Tarn
-./gradlew assembleRelease
+cd Tarn/platforms/android
+./gradlew -PdebugKey assembleDebug
 ```
 
-The standard APK is written to `app/build/outputs/apk/release/`. Run `packageTarnRelease` with your production signing configuration for the named APK in `app/build/outputs/tarn/`. A `-PdebugKey` build is CI-only and must never be published as a production update.
+The debug APK is written to `platforms/android/app/build/outputs/apk/debug/` (relative to the repository root). Run `packageTarnRelease` with your production signing configuration for the named APK in `platforms/android/app/build/outputs/tarn/`. A `-PdebugKey` build is CI-only and must never be published as a production update.
+
+See [platform-only source downloads and sparse checkout](docs/multiplatform.md#build-only-one-platform) for Android, LG and Windows.
 
 ## Credits
 
@@ -144,4 +146,4 @@ Copyright (C) 2026 aradhyas8
 
 Tarn is free software, released under the [GNU General Public License v3.0](LICENSE).
 
-P2P playback uses [Nuvio Engine v0.1.6 source](https://github.com/NuvioMedia/nuvio-engine/tree/v0.1.6) under GPL-3.0-or-later. The APK includes the [engine and dependency licenses](app/src/main/assets/licenses/nuvio-engine).
+P2P playback uses [Nuvio Engine v0.1.6 source](https://github.com/NuvioMedia/nuvio-engine/tree/v0.1.6) under GPL-3.0-or-later. The APK includes the [engine and dependency licenses](platforms/android/app/src/main/assets/licenses/nuvio-engine).
