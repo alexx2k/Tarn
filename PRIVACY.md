@@ -3,7 +3,7 @@
 Effective: 29 November 2026
 
 ## Who we are
-Tarn is an independent open-source media application maintained by the Tarn project maintainer (GitHub: alexx2k), based in the United Kingdom. Privacy enquiries and rights requests can be sent privately through the maintainer's GitHub profile contact options: https://github.com/alexx2k. Please do not post personal information in public issues.
+Tarn is an independent open-source media application maintained by the Tarn project maintainer (GitHub: alexx2k), based in Scotland. Privacy enquiries and rights requests can be sent privately through the maintainer's GitHub profile contact options: https://github.com/alexx2k. Please do not post personal information in public issues.
 
 ## Current application
 Tarn does not currently operate Tarn Cloud or require a Tarn-owned account. According to current project documentation, Tarn has no advertising or analytics, and remote crash submissions are disabled. Local crash logs, profile names, pictures, PINs, preferences and locally maintained viewing information may be stored on your device. Platform features differ. You can remove local information using available application controls or by clearing application data/uninstalling.
