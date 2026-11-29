@@ -1,3 +1,7 @@
+## Desktop 0.2.0-dev.4
+
+Settings now has dedicated account, appearance, playback, source quality, audio, subtitle, add-on, About/update and diagnostic sections. Native selectors, switches and grouped rows retain existing profile preference keys, and device playback speed and thumbnail generation can be configured from Playback. The permanent header check button and native menu check are removed; automatic update notifications remain, with a per-session Later dismissal and manual checks/installation in About & updates. No playback engine or installer security changes. The consolidated repository is the source of truth.
+
 ## Desktop 0.2.0-dev.3
 
 Native main-process update checking against the official GitHub releases, using the installed Electron version. Checks on startup, hourly, on return to the app when due, and when Settings opens; manual check in the header, About and native Tarn menu. Update selection requires the correct desktop release and installer/checksum assets; errors and last successful check are visible. Existing user-confirmed installer remains. TV-inspired centered pill navigation (Search, Home, Discover, Movies, Shows, My Tarn), profile/update indicator, cinema hero with Continue Watching as first media rail, consistent Tarn palette, rounded actions, and refined poster art. Desktop keyboard search and existing player stay intact.
