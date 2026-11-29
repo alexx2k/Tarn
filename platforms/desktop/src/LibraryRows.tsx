@@ -31,5 +31,5 @@ function ContinueCard({row,index,onResume,onOptions}:{row:Row;index:number;onRes
  <button data-focus type="button" className="continue-more" id={'continue-more-'+index} aria-label={'Options for '+row.title.name} onClick={onOptions}>⋯</button></div>;
 }
 export function MyList({rows,onOpen}:{rows:Row[];onOpen:(title:Title)=>void}){
- return <section className="shelf"><h1>My List</h1>{!rows.length?<p>No saved titles yet. Add movies or series from their details page.</p>:<div className="my-list-cards">{rows.map((r,i)=><div className="library-list-card" key={keyFor(r.title)}><CardImage row={r} landscape={false}/><strong>{r.title.name}</strong><button type="button" data-focus className="continue-hit" id={'library-'+i} aria-label={'View '+r.title.name} onClick={()=>onOpen(r.title)}/></div>)}</div>}</section>;
+ return <section className="shelf"><h1>My Tarn</h1>{!rows.length?<p>No saved titles yet. Add movies or series from their details page.</p>:<div className="my-list-cards">{rows.map((r,i)=><div className="library-list-card" key={keyFor(r.title)}><CardImage row={r} landscape={false}/><strong>{r.title.name}</strong><button type="button" data-focus className="continue-hit" id={'library-'+i} aria-label={'View '+r.title.name} onClick={()=>onOpen(r.title)}/></div>)}</div>}</section>;
 }

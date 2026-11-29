@@ -4,15 +4,7 @@ body{font-size:15px;min-width:0}
 header{height:52px;margin-bottom:15px}.brand{width:142px;min-width:0;max-height:48px}
 button:focus-visible,a:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
 a{color:var(--lake)}
-@media(min-width:1000px){
- .app:not(.profile-app):has(>main>nav){padding-left:220px}
- .app>main>nav{position:fixed;top:0;left:0;bottom:0;width:190px;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px;background:var(--midnight);padding:92px 14px 16px;overflow-y:auto;z-index:6}
- .app:has(>main>nav)>header .brand{position:fixed;top:28px;left:23px;z-index:7;width:142px}
- .app>main>nav button{margin:0;min-height:40px;text-align:left}
- .app>main>nav .selected{background:var(--deep);border-bottom-color:transparent;border-left-color:var(--lake)}
- .app>main>nav .profile-switch{margin-top:auto;max-width:100%;width:100%}
- .app>main>nav .profile-switch img{max-width:36px;max-height:36px}
-}
+
 .live-cards{--art-width:clamp(116px,12vw,188px);--art-height:calc(var(--art-width)*1.5)}
 .hero{height:clamp(250px,38vh,420px)}.hero-copy{padding:20px 24px}
 .player-controls{padding:28px 28px 22px}.player-panel{width:min(600px,85vw)}
@@ -50,7 +42,7 @@ nav .search-nav.selected:focus{background:var(--silver);color:var(--midnight)}
 .desktop-search-bar .search-form{margin:0}
 .desktop-search-bar .search-field{max-width:760px}
 .search-shortcut{white-space:nowrap;color:var(--muted);font-size:.8em;margin:0 0 .45em .4em;padding:.35em .5em;border:1px solid var(--track);border-radius:4px}
-@media(min-width:1000px){.app>main>nav .search-nav{margin:0 0 12px;min-height:46px}}
+
 @media(max-width:720px){.search-shortcut{display:none}.search-field{flex-basis:100%}.search.search-page{padding:1em}}
 
 /* Desktop streaming player. */
@@ -86,3 +78,37 @@ nav .search-nav.selected:focus{background:var(--silver);color:var(--midnight)}
 @media(max-width:900px){.desktop-player .desktop-toolbar{justify-content:space-between}.desktop-player .desktop-left,.desktop-player .desktop-right{gap:2px}.desktop-player .desktop-icon-button{min-width:32px}.desktop-player .desktop-speed{padding:5px 1px}}
 
 .desktop-player .source-notice{padding:12px;border:1px solid var(--slate);border-radius:6px;background:var(--deep);color:var(--silver)}.desktop-player .player-list button[aria-pressed=true]{border:2px solid var(--lake)}
+
+/* TV-aligned desktop shell: opaque surfaces, centered pill navigation, cinematic imagery. */
+.desktop-shell{padding:14px clamp(20px,4vw,60px) 32px;max-width:1920px}
+.desktop-shell .desktop-header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:auto;min-height:54px;margin-bottom:14px}
+.desktop-header-brand,.desktop-header-actions{display:flex;align-items:center;gap:12px;min-width:0}.desktop-header-brand .brand{width:116px;max-height:38px;flex:none}.desktop-header-brand .dev{white-space:nowrap;color:var(--muted);font-size:11px}
+.desktop-header-actions{justify-content:flex-end;gap:8px}.desktop-header-actions button{border-radius:999px;background:var(--midnight);font-size:13px;min-height:38px;white-space:nowrap}
+.desktop-header-actions button:hover{background:var(--deep)}
+.header-update-button{display:inline-flex;align-items:center;gap:7px;position:relative}.header-update-button svg{flex:none}
+.desktop-header-actions .profile-switch{margin-left:0!important;max-width:180px;gap:7px;color:var(--silver);padding:4px 10px 4px 4px!important}
+.desktop-profile-avatar{position:relative;display:inline-flex;overflow:visible!important;flex:none}.desktop-header-actions .profile-portrait{width:30px;height:30px;margin:0;max-width:30px;max-height:30px}
+.update-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--lake);box-shadow:0 0 0 2px var(--midnight)}.desktop-profile-avatar .update-dot{position:absolute;right:0;top:0}
+.desktop-shell>main>.desktop-tv-nav{position:sticky;top:8px;z-index:6;display:flex;flex-direction:row;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;width:fit-content;max-width:100%;margin:0 auto 18px;padding:6px;border:1px solid var(--track);border-radius:24px;background:#0b1624}
+.desktop-tv-nav button,.desktop-tv-nav .search-nav{min-height:38px;min-width:0;margin:0;padding:8px 16px;border:1px solid transparent;border-radius:999px;background:transparent;text-align:center;font-weight:550;white-space:nowrap}
+.desktop-tv-nav button.selected,.desktop-tv-nav .search-nav.selected{background:var(--silver);color:var(--midnight);border-color:var(--silver)}
+.desktop-tv-nav button:hover:not(.selected){background:var(--deep);border-color:var(--slate)}
+.desktop-tv-nav button:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+.desktop-tv-nav .search-nav{background:var(--deep);border-color:var(--track)}
+.desktop-shell .desktop-search-bar{max-width:860px;margin:0 auto 20px;padding:6px 8px 2px;background:transparent;border:0}
+.desktop-shell .search-field{border-radius:999px;border-width:1px;background:var(--midnight)}.desktop-shell .search-submit,.desktop-shell .search-clear{border-radius:999px}
+.desktop-shell .desktop-cinema-hero{position:relative;isolation:isolate;height:clamp(300px,49vh,560px);min-height:300px;background:var(--black);border-radius:14px;margin-bottom:6px}
+.desktop-shell .desktop-cinema-hero>.art{position:absolute;inset:0;width:100%;height:100%}.desktop-cinema-hero .art img{object-position:center 42%}
+.desktop-hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#000 0%,#000e 19%,#0008 48%,transparent 83%),linear-gradient(0deg,#000 0%,#0008 24%,transparent 75%),linear-gradient(180deg,#0004,transparent 35%)}
+.desktop-shell .desktop-cinema-hero .hero-copy{position:absolute;bottom:0;left:0;width:min(65%,710px);padding:22px 24px 28px;background:none}
+.desktop-cinema-hero h1{font-size:clamp(30px,4.2vw,62px);line-height:1.06;margin:.12em 0 .2em;overflow-wrap:anywhere;letter-spacing:-.04em}.desktop-cinema-hero .hero-facts{color:var(--secondary);font-size:14px}.desktop-cinema-hero .synopsis{max-width:540px;line-height:1.5;color:var(--secondary);font-size:15px}
+.desktop-shell .hero-copy .primary,.desktop-shell .title-copy .primary{border-radius:999px;padding:10px 20px}
+.desktop-shell .continue-shelf{margin:8px 0 22px}.desktop-shell .continue-card{width:clamp(180px,23vw,320px);padding:0 0 8px;background:transparent}.desktop-shell .continue-card .library-art{height:auto;aspect-ratio:16/9;border-radius:9px}
+.desktop-shell .continue-card strong,.desktop-shell .continue-card small{padding-inline:5px}.desktop-shell .continue-progress{margin:0 5px 5px;border-radius:3px;overflow:hidden}
+.desktop-shell .poster-card{background:transparent;padding:3px;width:calc(var(--art-width) + 6px);border-radius:9px}.desktop-shell .poster-card .art{border-radius:7px}.desktop-shell .poster-card .poster-title{font-size:13px}.desktop-shell .poster-card small{font-size:11px}
+.desktop-shell .shelf>h2{font-size:20px;letter-spacing:-.02em}.desktop-shell .catalog-status{margin:8px 0 12px}.desktop-shell .catalog-status button{font-size:12px;border-radius:999px}
+.desktop-shell .title-hero{background:#000;border-radius:14px}.desktop-shell .title-shade{background:linear-gradient(90deg,#000 8%,#000e 28%,#0007 65%,transparent),linear-gradient(0deg,#000,transparent 45%)}
+.desktop-settings{max-width:1050px!important;margin:auto}.desktop-settings-group{padding:18px 22px;margin:0 0 28px;border:1px solid var(--track);border-radius:14px;background:var(--midnight)}.desktop-settings-group>h2{margin-top:0}
+.desktop-about-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.desktop-about-head h3{font-size:20px;margin:3px 0}.desktop-about-head .eyebrow{margin:0}.desktop-about-head button{background:var(--silver);color:var(--midnight);border-radius:999px;font-weight:600}.desktop-about-head button:focus-visible{color:var(--silver)}
+@media(max-width:950px){.desktop-header-brand .dev{display:none}.desktop-header-actions{gap:4px}.desktop-tv-nav button,.desktop-tv-nav .search-nav{padding:7px 11px}.desktop-shell .desktop-cinema-hero .hero-copy{width:90%;padding:16px 18px}.desktop-shell .desktop-cinema-hero{height:clamp(285px,46vh,420px)}}
+@media(max-width:750px){.desktop-header-brand .brand{width:85px}.desktop-header-actions button{font-size:12px}.desktop-header-actions .profile-switch{max-width:105px}.desktop-shell .desktop-tv-nav{border-radius:16px}.desktop-shell .desktop-cinema-hero .hero-copy{width:100%}.desktop-hero-shade{background:linear-gradient(90deg,#000b,transparent),linear-gradient(0deg,#000 0%,#000c 35%,transparent 90%)}}

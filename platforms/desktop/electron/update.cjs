@@ -20,6 +20,29 @@ async function request(url,signal,api=false){
  }throw Error('Too many update redirects.');
 }
 async function bounded(response,max){const chunks=[];let size=0;for await(const chunk of response.body){size+=chunk.length;if(size>max)throw Error('Update response exceeded limit.');chunks.push(Buffer.from(chunk));}return Buffer.concat(chunks).toString('utf8');}
+const LIST_API='https://api.github.com/repos/alexx2k/Tarn/releases?per_page=100';
+function findDesktopUpdate(rows,current){
+ if(!Array.isArray(rows)||!parts(current))throw Error('Invalid desktop release data.');
+ let best=null;
+ for(const r of rows){
+  const tag=r?.tag_name;if(typeof tag!=='string'||!tag.startsWith('desktop-v'))continue;
+  const version=tag.slice(9);if(!newer(version,current)||best&&!newer(version,best.version))continue;
+  try{const {installer}=releaseAssets(r,version);best={version,url:installer.browser_download_url,tag,page:ROOT+'/tag/'+tag};}catch{}
+ }
+ return best;
+}
+async function checkForUpdate(current,fetcher=fetch){
+ if(!parts(current))throw Error('Installed desktop version is invalid.');
+ const response=await fetcher(LIST_API,{redirect:'error',signal:AbortSignal.timeout(15000),headers:{'User-Agent':'Tarn-Desktop/'+current,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+ if(!response.ok||!response.body){await response.body?.cancel();throw Error(response.status===403||response.status===429?'GitHub update checks are temporarily rate limited.':'GitHub update check failed (HTTP '+response.status+').');}
+ const rows=JSON.parse(await bounded(response,8*1024*1024));
+ return {release:findDesktopUpdate(rows,current),installedVersion:current,checkedAt:Date.now()};
+}
+function createUpdateChecker(current){
+ let pending=null;
+ return ()=>{if(pending)return pending;pending=checkForUpdate(current()).finally(()=>{pending=null;});return pending;};
+}
+
 function createUpdater({app,dialog,window,emit}){
  let active=false;
  return async function install(version){
@@ -51,4 +74,4 @@ function createUpdater({app,dialog,window,emit}){
   finally{active=false;if(folder&&!launched)await fs.rm(folder,{recursive:true,force:true}).catch(()=>{});}
  };
 }
-module.exports={parts,newer,releaseAssets,downloadHost,expectedHash,createUpdater};
+module.exports={parts,newer,releaseAssets,downloadHost,expectedHash,createUpdater,findDesktopUpdate,checkForUpdate,createUpdateChecker};
