@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://alexx2k.github.io/Tarn/"><img alt="Website" src="https://img.shields.io/badge/Website-blue"></a>
+  <a href="https://tarn.alexbalsillie.com/"><img alt="Website" src="https://img.shields.io/badge/Website-blue"></a>
   <a href="https://tarn.alexbalsillie.com/downloads"><img alt="Latest release" src="https://img.shields.io/github/v/release/alexx2k/Tarn?label=release"></a>
   <a href="https://github.com/alexx2k/Tarn/releases"><img alt="Total GitHub release downloads" src="https://img.shields.io/github/downloads/alexx2k/Tarn/total?label=Downloads"></a>
   <img alt="Android TV 8.0+" src="https://img.shields.io/badge/Android%20TV-8.0%2B-3ddc84">

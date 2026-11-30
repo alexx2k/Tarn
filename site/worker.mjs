@@ -96,7 +96,7 @@ async function roadmapStats(ctx){
   }catch{
     let last=STATS_SNAPSHOT;
     try{const h=await cache.match(stale);if(h){const value=await h.json();if(valid(value)&&value.at>last.at)last=value;}}catch{}
-    try{const response=await fetch('https://alexx2k.github.io/Tarn/roadmap-stats.json',{signal:AbortSignal.timeout(2500)});if(response.ok){const value=await response.json();if(valid(value)&&value.at>last.at)last=value;}}catch{}
+    try{const response=await fetch('https://raw.githubusercontent.com/alexx2k/Tarn/website-stats/roadmap-stats.json',{signal:AbortSignal.timeout(2500)});if(response.ok){const value=await response.json();if(valid(value)&&value.at>last.at)last=value;}}catch{}
     const value={...last,stale:true};
     ctx.waitUntil(cache.put(fresh,Response.json(value,{headers:{'Cache-Control':'public, max-age=300'}})).catch(()=>{}));return value;
   }

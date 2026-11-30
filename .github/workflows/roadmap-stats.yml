@@ -1,0 +1,41 @@
+name: Refresh Tarn roadmap statistics
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect public GitHub statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/dist
+          node site/roadmap-stats.mjs
+      - name: Publish snapshot to dedicated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/contents/roadmap-stats.json"
+          sha=$(gh api "$endpoint?ref=website-stats" --jq .sha)
+          gh api --method PUT "$endpoint" \
+            -f branch=website-stats \
+            -f message="Refresh public roadmap statistics" \
+            -f sha="$sha" \
+            -f content="$(base64 -w0 site/dist/roadmap-stats.json)" >/dev/null
