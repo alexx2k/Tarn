@@ -28,6 +28,7 @@ Tarn is a multiplatform project in one repository. Android remains the productio
 | Android TV / Google TV / Fire TV | [platforms/android/](platforms/android/) | APK | Stable |
 | LG webOS | [platforms/webos/](platforms/webos/) | IPK | Development / physical TV testing required |
 | Windows desktop | [platforms/desktop/](platforms/desktop/) | EXE | Development / Windows testing required |
+| Linux desktop | [platforms/desktop/](platforms/desktop/) | AppImage | Development |
 
 [Multiplatform development and release policy](docs/multiplatform.md) · [Official downloads](https://tarn.alexbalsillie.com/downloads) · [Public roadmap](https://tarn.alexbalsillie.com/roadmap)
 

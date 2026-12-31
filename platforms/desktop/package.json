@@ -9,11 +9,12 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "npm start",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/foundation.test.mjs tests/content.test.mjs tests/playback.test.mjs tests/profiles.test.mjs tests/library.test.mjs tests/playerPrefs.test.mjs tests/advancedPlayback.test.mjs tests/viewingExperience.test.mjs tests/addonManagement.test.mjs tests/customisation.test.mjs tests/auditPolicy.test.mjs tests/auditNative.test.mjs tests/desktop.test.mjs tests/searchUi.test.mjs tests/desktopPlayer.test.mjs tests/desktopFeatures.test.mjs tests/sourceSelection.test.mjs tests/desktopUpdateUi.test.mjs tests/settingsModel.test.mjs",
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/foundation.test.mjs tests/content.test.mjs tests/playback.test.mjs tests/profiles.test.mjs tests/library.test.mjs tests/playerPrefs.test.mjs tests/advancedPlayback.test.mjs tests/viewingExperience.test.mjs tests/addonManagement.test.mjs tests/customisation.test.mjs tests/auditPolicy.test.mjs tests/auditNative.test.mjs tests/desktop.test.mjs tests/searchUi.test.mjs tests/desktopPlayer.test.mjs tests/desktopFeatures.test.mjs tests/sourceSelection.test.mjs tests/desktopUpdateUi.test.mjs tests/linuxUpdate.test.mjs tests/settingsModel.test.mjs",
     "typecheck": "tsc --noEmit",
     "audit": "npm run typecheck && npm test && npm run build",
     "start": "npm run build && electron .",
-    "dist:win": "npm run audit && electron-builder --win nsis --x64 --publish never"
+    "dist:win": "npm run audit && electron-builder --win nsis --x64 --publish never",
+    "dist:linux": "npm run audit && electron-builder --linux AppImage --x64 --publish never"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -31,10 +32,11 @@
     "electron": "45.5.0",
     "electron-builder": "26.18.0"
   },
-  "description": "Tarn Desktop Windows development client",
+  "description": "Tarn Desktop development client for Windows and Linux",
   "author": "Tarn contributors",
   "license": "GPL-3.0-only",
   "main": "electron/main.cjs",
+  "desktopName": "dev.tarn.desktop.desktop",
   "build": {
     "appId": "dev.tarn.desktop",
     "productName": "Tarn Desktop",
@@ -55,6 +57,20 @@
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "dist/assets/desktopIcon.png",
+      "category": "AudioVideo;Video;Player",
+      "synopsis": "Stremio client for the desktop",
+      "executableName": "tarn-desktop",
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "artifactName": "Tarn-Desktop-${version}-linux-x64.AppImage"
     },
     "publish": [
       {
