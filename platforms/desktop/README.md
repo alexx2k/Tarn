@@ -45,6 +45,14 @@ npm start
 
 Run `npm run dist:win` to attempt an unsigned Windows x64 NSIS installer under `release/`. Node dependencies are pinned at the top level but a lockfile is not yet generated; commit a validated lockfile before stable release. No installer has been built or signed by this commit.
 
+## Run on Linux
+
+With Node.js 22.13+ and Git, `npm install && npm start` runs from source. `npm run dist:linux` runs the checks and builds `release/Tarn-Desktop-VERSION-linux-x64.AppImage` (x64). Make it executable and run it; `libfuse2` is not needed.
+
+- Updates use the same checks as Windows (official release, size limit, SHA-256, confirmation), then replace the AppImage in place and restart. Tarn needs write access to the folder that holds it. A release without a Linux package is never offered on Linux.
+- A desktop release must list both packages in one `SHA256SUMS.txt`.
+- HEVC playback depends on the GPU's VA-API driver. Dolby audio (AC-3, E-AC-3) is not decoded: the video plays without sound.
+
 ## Test scope
 
 - Create two local profiles, upload an avatar, restart, verify preferences and watch history are separate.

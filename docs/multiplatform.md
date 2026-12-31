@@ -7,6 +7,7 @@ Every platform is independent. Shared files contain only common assets; playback
 | Android / Google TV / Fire TV | `platforms/android/` | `./gradlew -PdebugKey testDebugUnitTest packageTarnDebug` |
 | LG webOS | `platforms/webos/` | `npm install && npm run audit` |
 | Windows | `platforms/desktop/` | `npm install && npm run dist:win` |
+| Linux | `platforms/desktop/` | `npm install && npm run dist:linux` |
 
 Run commands inside the selected project. Android Studio opens platforms/android (JDK 17, Android SDK 36); the web clients use Node.js 22.13+. On Windows use gradlew.bat. Android debug builds keep their separate dev application ID. Never publish an APK signed with -PdebugKey.
 
@@ -45,7 +46,7 @@ Each platform owns its version and release schedule. Tags and assets:
 |---|---|---|
 | Android | android-v2.0.1 (legacy numeric and v-prefixed tags supported by new updater) | Tarn-2.0.1.apk |
 | webOS | webos-v0.6.1 | dev.tarn.webos.dev_0.6.1_all.ipk |
-| Desktop | desktop-v0.2.0 | Tarn-Desktop-0.2.0-win-x64.exe + SHA256SUMS.txt |
+| Desktop | desktop-v0.2.0 | Tarn-Desktop-0.2.0-win-x64.exe, Tarn-Desktop-0.2.0-linux-x64.AppImage + one SHA256SUMS.txt covering both |
 
 Desktop preview tags use desktop-vX.Y.Z-dev.N and must be marked prerelease. Windows and webOS build gates include typecheck, unit tests and bundling. Windows additionally builds an unsigned x64 installer. webOS requires LG CLI packaging and physical TV testing. Android needs production signing for real releases.
 
